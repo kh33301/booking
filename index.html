@@ -115,7 +115,7 @@ let isAdmin=new URLSearchParams(location.search).get('admin')==='1',pw='',authed
 /* ---------- 空き判定 ---------- */
 const isOpen=s=>{if(s<=today)return false;if(S.from&&s<S.from)return false;if(S.until&&s>S.until)return false;if(S.closed.includes(pd(s).getDay()))return false;return!S.blocked.includes(s)};
 const busy=s=>{const b=S.ranges.filter(r=>r.date===s).map(r=>[r.s,r.e]);
-  for(const v of busyList)['d1','d2','d3'].forEach((k,i)=>{const x=v[k];if(x&&x.date===s)b.push([x.start,x.start+(i?60:120)])});return b};
+  const bf=Number(S.buffer)||0;for(const v of busyList)['d1','d2','d3'].forEach((k,i)=>{const x=v[k];if(x&&x.date===s)b.push([x.start-bf,x.start+(i?60:120)+bf])});return b};
 const frees=(s,dur)=>{const b=busy(s),o=[];for(let t=S.start;t+dur<=S.end;t+=15){if(!b.some(([a,e])=>t<e&&t+dur>a))o.push(t)}return o};
 const why=s=>{if(!isOpen(s))return'closed';if(!isOpen(add(s,7))||!isOpen(add(s,8)))return'chain';
   if(!frees(s,120).length||!frees(add(s,7),60).length||!frees(add(s,8),60).length)return'full';return''};
@@ -193,6 +193,7 @@ ${pend?`<p class="pick"><b>${fd(pend.s)} ${ft(pend.t)} から</b>　終わりの
 ${weekBar(hw0,'h')}${gridHTML(week(hw0),'h')}</div>${saveBar}
 <div class="c"><span class="qt">受付の基本設定</span>
 <div class="row"><label>受付開始時刻<select class="f" data-h="start">${topts(0,1425,H.start)}</select></label><label>受付終了時刻<select class="f" data-h="end">${topts(15,1440,H.end)}</select></label></div><br>
+<div class="row"><label>予約の前後に空ける時間（この間は他の人が選べません）<select class="f" data-h="buffer">${[0,15,30,45,60].map(m=>`<option value="${m}" ${Number(H.buffer)===m?'selected':''}>${m?m+'分':'なし'}</option>`).join('')}</select></label></div><br>
 <div class="row"><label>受付期間（開始日）<input class="f" data-h="from" type="date" value="${H.from}"></label><label>受付期間（終了日・3日目まで含む）<input class="f" data-h="until" type="date" value="${H.until}"></label></div><br>
 <div style="color:var(--mut);font-size:13px">毎週の定休曜日</div><div class="chips">${[...WK].map((w,i)=>`<label><input type="checkbox" data-act="wkd" data-i="${i}" ${H.closed.includes(i)?'checked':''}>${w}</label>`).join('')}</div><br>
 <div class="row"><label>フォームのタイトル<input class="f" data-h="title" value="${esc(H.title)}"></label></div><br>
@@ -216,7 +217,7 @@ const markDirty=()=>{dirty=true;render()};
 /* ---------- 操作 ---------- */
 document.addEventListener('input',e=>{const t=e.target;
   if(t.dataset.f){F[t.dataset.f]=t.value;if(E[t.dataset.f]){E[t.dataset.f]='';const c=t.closest('.c');c.classList.remove('bad');c.querySelector('.qe').textContent=''}}
-  else if(t.dataset.h&&H){const k=t.dataset.h;H[k]=k==='start'||k==='end'?tm(t.value):t.value;
+  else if(t.dataset.h&&H){const k=t.dataset.h;H[k]=k==='start'||k==='end'?tm(t.value):k==='buffer'?Number(t.value):t.value;
     if(!dirty){dirty=true;document.querySelectorAll('#dn').forEach(n=>n.textContent='未保存の変更があります');document.querySelectorAll('[data-act=save],[data-act=revert]').forEach(b=>b.disabled=false)}}});
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset.h==='start'||t.dataset.h==='end')render()});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='pw'){const b=$('[data-act=login]');if(b)b.click()}});
