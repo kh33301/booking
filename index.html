@@ -4,66 +4,64 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>実験参加の日程調整</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--pr:#673ab7;--prl:#ede7f6;--bg:#f0ebf8;--ink:#202124;--mut:#5f6368;--line:#dadce0;--red:#d93025;--na1:#f1f3f4;--na2:#e8eaed;--bk:#e8f0fe;--bki:#1967d2;--blk:#fce8e6;color-scheme:light}
+:root{--sel:#7cc8ef;--selbg:#e6f4fc;--pr:#111;--prl:#f2f2f2;--bg:#fff;--ink:#202124;--mut:#5f6368;--line:#c8c8c8;--red:#d93025;--na1:#f4f4f4;--na2:#e6e6e6;--bk:#eaeaea;--bki:#111;--blk:#fce8e6;color-scheme:light}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 Roboto,"Noto Sans JP","Hiragino Sans",Arial,sans-serif;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.7 -apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI",Meiryo,sans-serif;-webkit-text-size-adjust:100%}
 .wrap{max-width:680px;margin:12px auto 48px;padding:0 8px}
-.c{background:#fff;border:1px solid var(--line);border-radius:8px;padding:24px;margin-bottom:12px}
-.c.head{border-top:10px solid var(--pr);padding-top:22px}
-.c.head h1{font-size:28px;font-weight:400;line-height:1.3;margin:0 0 10px}
+.c{background:#fff;border:1px solid var(--line);border-radius:0;padding:20px 22px;margin-bottom:-1px}
+.c.head{border:0;border-bottom:2px solid var(--pr);padding:8px 0 16px;margin-bottom:20px}
+.c.head h1{font-size:24px;font-weight:700;line-height:1.3;margin:0 0 10px}
 .desc{white-space:pre-wrap;margin:0}
-.reqline{border-top:1px solid var(--line);margin:16px -24px 0;padding:12px 24px 0;color:var(--red)}
+.reqline{margin:12px 0 0;color:var(--red);font-size:13px}
 .req{color:var(--red)}
-.c.bad{border-color:var(--red)}
-.qt{display:block;font-size:16px;margin:0 0 14px}
+.c.bad{border-color:var(--red);position:relative;z-index:1}
+.qt{display:block;font-size:15px;font-weight:700;margin:0 0 12px}
 .qs{color:var(--mut);margin:-8px 0 14px}
 .qe{color:var(--red);font-size:12px;margin:10px 0 0}
 .qe:empty{display:none}
-input.u{display:block;width:100%;max-width:340px;border:0;border-bottom:1px solid var(--line);font:inherit;font-size:16px;padding:6px 0;background:transparent;outline:0;border-radius:0}
-input.u:focus{border-bottom:2px solid var(--pr);padding-bottom:5px}
-select.f,input.f,textarea.f{font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--ink);width:100%}
+input.u{display:block;width:100%;max-width:360px;border:1px solid var(--line);font:inherit;font-size:16px;padding:7px 9px;background:#fff;outline:0;border-radius:0;-webkit-appearance:none}
+input.u:focus{border-color:var(--pr)}
+select.f,input.f,textarea.f{font:inherit;font-size:15px;padding:7px 9px;border:1px solid var(--line);border-radius:0;background:#fff;color:var(--ink);width:100%}
 textarea.f{min-height:80px}
-.sh{margin-top:24px}
-.tab{display:inline-block;background:var(--pr);color:#fff;font-size:13px;padding:5px 16px;border-radius:8px 8px 0 0}
-.sh .c{border-top-left-radius:0;border-top:10px solid var(--pr);padding-top:18px}
-.sh h2{font-size:20px;font-weight:400;margin:0 0 6px}
-.btns{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:16px 0}
-.btn{font:500 14px/1 Roboto,"Noto Sans JP",sans-serif;min-height:38px;padding:10px 24px;border-radius:4px;border:1px solid var(--line);background:#fff;color:var(--pr);cursor:pointer}
+.sh{margin:0 0 16px}
+.tab{display:block;color:var(--mut);font-size:12px;margin:0 0 2px}
+.sh .c{border:0;padding:0}
+.sh h2{font-size:18px;font-weight:700;margin:0 0 4px}
+.btns{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:20px 0}
+.btn{font:inherit;font-size:14px;line-height:1;min-height:38px;padding:10px 22px;border-radius:0;border:1px solid var(--pr);background:#fff;color:var(--pr);cursor:pointer}
 .btn.p{background:var(--pr);color:#fff;border-color:var(--pr)}
 .btn:disabled{opacity:.45;cursor:default}
 .btn.t{border-color:transparent;background:transparent;padding:10px 8px}
 .btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--pr);outline-offset:2px}
 .prog{display:flex;align-items:center;gap:10px;margin-left:auto;font-size:12px;color:var(--mut)}
-.bar{width:150px;height:10px;background:#e0e0e0;border-radius:5px;overflow:hidden}.bar i{display:block;height:100%;background:var(--pr)}
-.pick{margin:14px 0 0;padding:10px 12px;background:var(--prl);border-radius:4px}
-.pick b{font-weight:500}
+.bar{width:120px;height:4px;background:#e4e4e4;overflow:hidden}.bar i{display:block;height:100%;background:var(--pr)}
+.pick{margin:14px 0 0;padding:10px 12px;background:var(--selbg);border-left:3px solid var(--sel)}
+.pick b{font-weight:700}
 dl.sum{display:grid;grid-template-columns:7em minmax(0,1fr);gap:8px 12px;margin:0}
 dl.sum dt{color:var(--mut)}dl.sum dd{margin:0;overflow-wrap:anywhere}
-.foot{text-align:center;color:var(--mut);font-size:12px;margin-top:20px}
+.foot{color:var(--mut);font-size:12px;margin-top:24px;border-top:1px solid var(--line);padding-top:10px}
 .row{display:flex;gap:12px;flex-wrap:wrap}.row>label{flex:1 1 160px;display:grid;gap:4px;color:var(--mut);font-size:13px}
 .chips{display:flex;flex-wrap:wrap;gap:6px 18px}.chips label{display:flex;align-items:center;gap:6px;font-size:15px;min-height:36px}
-.chips input{accent-color:var(--pr);width:18px;height:18px}
-.msg{color:var(--pr);font-weight:500}.msg.e{color:var(--red)}
+.chips input{accent-color:#111;width:18px;height:18px}
+.msg{color:var(--pr)}.msg.e{color:var(--red)}
 table{border-collapse:collapse;width:100%;font-size:13px}
 th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mut);font-weight:500}
 td.n{white-space:nowrap}
 .scroll{overflow-x:auto}
 @media(min-width:601px){.scroll table{min-width:820px}th:nth-child(-n+3),td:nth-child(-n+3){min-width:6em}}
-.tabs{display:flex;gap:8px;margin-top:14px}.tabs .on{background:var(--prl)}
+.tabs{display:flex;gap:8px;margin-top:14px}.tabs .on{background:var(--pr);color:#fff}
 /* 週カレンダー */
 .wkbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px;flex-wrap:wrap}
-.wkbar strong{font-size:15px;font-weight:500;white-space:nowrap}
+.wkbar strong{font-size:15px;font-weight:700;white-space:nowrap}
 .wkbar .g{display:flex;gap:4px}.wkbar .btn{padding:8px 12px}
-.wk{border:1px solid var(--line);border-radius:6px;overflow:hidden;--rh:14px}
+.wk{border:1px solid var(--line);border-radius:0;overflow:hidden;--rh:14px}
 .wks{max-height:min(65vh,560px);overflow-y:auto;overscroll-behavior:contain}
 .wkh,.wkb{display:grid;grid-template-columns:40px repeat(var(--n),minmax(0,1fr))}
 .wkh{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:5}
 .dh{text-align:center;padding:6px 2px;font:inherit;font-size:11px;color:var(--mut);line-height:1.25;border:0;border-left:1px solid var(--line);background:#fff;border-radius:0}
-.dh b{display:block;font-size:18px;font-weight:400;color:var(--ink)}
-.dh em{display:block;font-style:normal;font-size:11px;color:var(--pr);font-weight:500}
+.dh b{display:block;font-size:17px;font-weight:700;color:var(--ink)}
+.dh em{display:block;font-style:normal;font-size:11px;color:#1f7fb3;font-weight:700}
 .dh.off b{color:#9aa0a6}.dh.blkd{background:var(--blk)}.dh.blkd b{color:var(--red);text-decoration:line-through}
 button.dh{cursor:pointer}
 .tl{position:relative}
@@ -71,14 +69,14 @@ button.dh{cursor:pointer}
 .tl span:first-child{transform:none}
 .col{position:relative;border-left:1px solid var(--line);background-image:repeating-linear-gradient(to bottom,var(--line) 0 1px,transparent 1px calc(var(--rh)*4))}
 .col.ok,.col.hc{cursor:pointer}
-.ev{position:absolute;left:2px;right:2px;border-radius:4px;padding:2px 4px;font-size:11px;line-height:1.25;overflow:hidden;pointer-events:none}
+.ev{position:absolute;left:2px;right:2px;border-radius:0;padding:2px 4px;font-size:11px;line-height:1.25;overflow:hidden;pointer-events:none}
 .ev.na{left:0;right:0;border-radius:0;background:repeating-linear-gradient(135deg,var(--na1) 0 6px,var(--na2) 6px 12px);color:var(--mut)}
-.ev.sel{background:var(--pr);color:#fff;font-weight:500;z-index:3}
+.ev.sel{background:var(--sel);color:#06324d;font-weight:700;z-index:3}
 .ev.bk{background:var(--bk);color:var(--bki);border-left:3px solid var(--bki);z-index:2}
 .ev.blk{background:var(--blk);color:var(--red);border-left:3px solid var(--red);z-index:2;pointer-events:auto;cursor:pointer}
 .ev.pend{background:var(--red);opacity:.5;z-index:4}
-.ghost{position:absolute;left:2px;right:2px;border-radius:4px;border:2px dashed var(--pr);background:rgba(103,58,183,.1);pointer-events:none;display:none;z-index:4;font-size:11px;padding:2px 4px;color:var(--pr)}
-@media(max-width:600px){.c{padding:20px 16px}.reqline{margin:16px -16px 0;padding:12px 16px 0}.c.head h1{font-size:24px}.wk{--rh:12px}.ev{font-size:10px;padding:1px 2px}.dh b{font-size:16px}.prog{margin-left:0;width:100%}.bar{flex:1}
+.ghost{position:absolute;left:2px;right:2px;border-radius:0;border:2px dashed var(--sel);background:rgba(79,179,232,.12);pointer-events:none;display:none;z-index:4;font-size:11px;padding:2px 4px;color:#1f7fb3}
+@media(max-width:600px){.c{padding:16px 14px}.c.head{padding:4px 0 12px}.c.head h1{font-size:21px}.wk{--rh:12px}.ev{font-size:10px;padding:1px 2px}.dh b{font-size:16px}.prog{margin-left:0;width:100%}.bar{flex:1}
  .stack thead{display:none}.stack tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0 2px 5.5em;text-indent:-5.5em}.stack td::before{content:attr(data-l);display:inline-block;width:5.5em;text-indent:0;color:var(--mut)}.stack td:empty{display:none}}
 </style>
 </head>
@@ -167,8 +165,8 @@ const sumHTML=b=>`<dl class="sum"><dt>お名前</dt><dd>${esc(b.name)}</dd><dt>�
 const cur=()=>({...F,d1:{date:P.d,start:P.t1},d2:{date:add(P.d,7),start:P.t2},d3:{date:add(P.d,8),start:P.t3}});
 const headCard=req=>`<div class="c head"><h1>${esc(S?S.title:'実験参加の日程調整')}</h1><p class="desc">${esc(S&&S.desc&&S.desc.trim()?S.desc:DESC)}${S&&S.note?'\n\n'+esc(S.note):''}</p>${req?'<div class="reqline">* 必須の質問です</div>':''}</div>`;
 const nav=(back,nextLabel,nextAct,dis)=>`<div class="btns">${back?'<button class="btn" data-act="back">戻る</button>':''}<button class="btn p" data-act="${nextAct}" ${dis?'disabled':''}>${nextLabel}</button><div class="prog"><div class="bar"><i style="width:${step/4*100}%"></i></div>ページ ${step}/4</div></div>`;
-const sec=(n,t,d)=>`<div class="sh"><span class="tab">セクション ${n}/4</span><div class="c"><h2>${t}</h2>${d?`<p class="desc" style="color:var(--mut)">${d}</p>`:''}</div></div>`;
-const q=(k,label,type,attrs)=>`<div class="c${E[k]?' bad':''}"><label class="qt" for="f-${k}">${label} <span class="req">*</span></label><input class="u" id="f-${k}" data-f="${k}" type="${type}" ${attrs||''} value="${esc(F[k])}" placeholder="回答を入力"><p class="qe">${E[k]?'⚠ '+esc(E[k]):''}</p></div>`;
+const sec=(n,t,d)=>`<div class="sh"><span class="tab">${n} / 4</span><div class="c"><h2>${t}</h2>${d?`<p class="desc" style="color:var(--mut)">${d}</p>`:''}</div></div>`;
+const q=(k,label,type,attrs)=>`<div class="c${E[k]?' bad':''}"><label class="qt" for="f-${k}">${label} <span class="req">*</span></label><input class="u" id="f-${k}" data-f="${k}" type="${type}" ${attrs||''} value="${esc(F[k])}" ><p class="qe">${E[k]?'⚠ '+esc(E[k]):''}</p></div>`;
 
 function renderP(){
   if(loadErr)return headCard(false)+`<div class="c bad"><p class="qe">${esc(loadErr)}</p></div>`;
@@ -188,7 +186,7 @@ function renderH(){
   const sorted=[...rows].sort((a,b)=>((a.d1&&a.d1.date)||'').localeCompare((b.d1&&b.d1.date)||'')||((a.d1&&a.d1.start)||0)-((b.d1&&b.d1.start)||0));
   const sl=(x,dur)=>x?`${fd(x.date)} ${ft(x.start)}〜${ft(x.start+dur)}`:'';
   const saveBar=`<div class="btns"><button class="btn p" data-act="save" ${dirty&&!busyW?'':'disabled'}>設定を保存</button><button class="btn t" data-act="revert" ${dirty?'':'disabled'}>変更を破棄</button><span class="msg${/でき|して/.test(hmsg)?' e':''}" id="dn">${dirty?'未保存の変更があります':esc(hmsg)}</span></div>`;
-  return hHead()+`<div class="c"><span class="qt">選択不可の日時</span><p class="qs">・時間帯：開始の時間をタップ → 終わりの時間をタップで、その間が選択不可になります。<br>・終日：日付をタップで切り替えます。<br>・赤いブロックをタップすると解除します。青は予約済みです。</p>
+  return hHead()+`<div class="c"><span class="qt">選択不可の日時</span><p class="qs">・時間帯：開始の時間をタップ → 終わりの時間をタップで、その間が選択不可になります。<br>・終日：日付をタップで切り替えます。<br>・赤いブロックをタップすると解除します。左に黒い線のあるブロックは予約済みです。</p>
 ${pend?`<p class="pick"><b>${fd(pend.s)} ${ft(pend.t)} から</b>　終わりの時間を同じ日の列でタップしてください。 <button class="btn t" data-act="pcancel">やめる</button></p>`:''}
 ${weekBar(hw0,'h')}${gridHTML(week(hw0),'h')}</div>${saveBar}
 <div class="c"><span class="qt">受付の基本設定</span>
