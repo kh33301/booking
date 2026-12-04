@@ -165,7 +165,7 @@ const slotAt=(col,ev,C)=>{const r=col.getBoundingClientRect(),rh=r.height/((C.en
 /* ---------- 参加者画面 ---------- */
 const sumHTML=b=>`<dl class="sum"><dt>お名前</dt><dd>${esc(b.name)}</dd><dt>メールアドレス</dt><dd>${esc(b.email)}</dd><dt>所属</dt><dd>${esc(b.aff)}</dd><dt>年齢</dt><dd>${esc(b.age)}歳</dd>${['d1','d2','d3'].map((k,i)=>{const x=b[k];return x?`<dt>${i+1}日目</dt><dd>${fd(x.date)} ${ft(x.start)}〜${ft(x.start+(i?60:120))}</dd>`:''}).join('')}</dl>`;
 const cur=()=>({...F,d1:{date:P.d,start:P.t1},d2:{date:add(P.d,7),start:P.t2},d3:{date:add(P.d,8),start:P.t3}});
-const headCard=req=>`<div class="c head"><h1>${esc(S?S.title:'実験参加の日程調整')}</h1><p class="desc">${esc(DESC)}${S&&S.note?'\n\n'+esc(S.note):''}</p>${req?'<div class="reqline">* 必須の質問です</div>':''}</div>`;
+const headCard=req=>`<div class="c head"><h1>${esc(S?S.title:'実験参加の日程調整')}</h1><p class="desc">${esc(S&&S.desc&&S.desc.trim()?S.desc:DESC)}${S&&S.note?'\n\n'+esc(S.note):''}</p>${req?'<div class="reqline">* 必須の質問です</div>':''}</div>`;
 const nav=(back,nextLabel,nextAct,dis)=>`<div class="btns">${back?'<button class="btn" data-act="back">戻る</button>':''}<button class="btn p" data-act="${nextAct}" ${dis?'disabled':''}>${nextLabel}</button><div class="prog"><div class="bar"><i style="width:${step/4*100}%"></i></div>ページ ${step}/4</div></div>`;
 const sec=(n,t,d)=>`<div class="sh"><span class="tab">セクション ${n}/4</span><div class="c"><h2>${t}</h2>${d?`<p class="desc" style="color:var(--mut)">${d}</p>`:''}</div></div>`;
 const q=(k,label,type,attrs)=>`<div class="c${E[k]?' bad':''}"><label class="qt" for="f-${k}">${label} <span class="req">*</span></label><input class="u" id="f-${k}" data-f="${k}" type="${type}" ${attrs||''} value="${esc(F[k])}" placeholder="回答を入力"><p class="qe">${E[k]?'⚠ '+esc(E[k]):''}</p></div>`;
@@ -199,6 +199,7 @@ ${weekBar(hw0,'h')}${gridHTML(week(hw0),'h')}</div>${saveBar}
 <div class="row"><label>フォームのタイトル<input class="f" data-h="title" value="${esc(H.title)}"></label></div><br>
 <div class="row"><label>連絡先メール（確認メールの返信先・新規予約の通知先）<input class="f" data-h="email" type="email" value="${esc(H.email)}"></label></div>
 <div class="chips"><label><input type="checkbox" data-act="notify" ${H.notify!==false?'checked':''}>予約時に確認メールを送る</label></div><br>
+<div class="row"><label>フォームの説明（タイトルの下に表示）<textarea class="f" data-h="desc" style="min-height:120px">${esc(H.desc&&H.desc.trim()?H.desc:DESC)}</textarea></label></div><br>
 <div class="row"><label>参加者へのお知らせ（説明文の下に表示・任意）<textarea class="f" data-h="note">${esc(H.note)}</textarea></label></div></div>${saveBar}
 <div class="c"><span class="qt">予約一覧（${sorted.length}件）</span><p class="qs">同じ内容がスプレッドシートの「予約」シートにも入っています。</p>
 ${sorted.length?`<div class="scroll"><table class="stack"><thead><tr><th>名前</th><th>メール</th><th>所属</th><th>年齢</th><th>1日目</th><th>2日目</th><th>3日目</th><th></th></tr></thead><tbody>${sorted.map(b=>`<tr><td data-l="名前">${esc(b.name)}</td><td data-l="メール">${esc(b.email)}</td><td data-l="所属">${esc(b.aff)}</td><td data-l="年齢" class="n">${esc(b.age)}</td><td data-l="1日目" class="n">${sl(b.d1,120)}</td><td data-l="2日目" class="n">${sl(b.d2,60)}</td><td data-l="3日目" class="n">${sl(b.d3,60)}</td><td><button class="btn" data-act="bdel" data-id="${esc(b.id)}">削除</button></td></tr>`).join('')}</tbody></table></div>`:'<p style="margin:0">まだ予約はありません。</p>'}</div>`}
